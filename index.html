@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atualizar o NanoStyle</title>
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="instalar.js"></script>
+</head>
+<!-- data-passo: 1 cabo, 2 conectar, 3 atualizar, 4 pronto (só o passo atual aparece). data-etapa: carregando,
+     sem-suporte, inicio, atualizando. -->
+<body data-etapa="carregando" data-passo="1" data-tipo="completo">
+<header class="topo">
+  <div class="conteudo">
+    <span class="logo"><b>NANO<span>STYLE</span></b><small>DevMusic Pro</small></span>
+  </div>
+</header>
+
+<main class="conteudo">
+  <section class="abertura">
+    <h1>Atualizar o <span class="nome-produto">NANO<span>STYLE</span></span></h1>
+    <p class="versao">Versão <b id="versao">…</b> <span id="data" class="suave"></span></p>
+    <details class="novidades">
+      <summary>O que há de novo</summary>
+      <ul id="novidades"></ul>
+      <p id="compat" class="miudo suave"></p>
+    </details>
+  </section>
+
+  <section class="cartao so-sem-suporte">
+    <h2>Abra esta página no Chrome ou no Edge de um computador</h2>
+    <p>A atualização usa a porta USB do navegador, que só existe no Google Chrome e no Microsoft Edge de computador
+      (Windows, Mac ou Linux). Celular, tablet, Firefox e Safari não servem.</p>
+  </section>
+
+  <section class="assistente so-com-suporte">
+    <ol class="trilha" aria-label="Passos">
+      <li><span class="bolinha">1</span><span class="nome">Cabo</span></li>
+      <li><span class="bolinha">2</span><span class="nome">Conectar</span></li>
+      <li><span class="bolinha">3</span><span class="nome">Atualizar</span></li>
+      <li><span class="bolinha">4</span><span class="nome">Pronto</span></li>
+    </ol>
+
+    <div class="cartao painel">
+      <div id="erro" class="erro" hidden role="alert">
+        <p class="erro-titulo">Não deu certo</p>
+        <p id="erro-texto"></p>
+        <p class="miudo">Seus ajustes não foram apagados, e dá para tentar de novo quantas vezes for preciso.</p>
+        <button id="de-novo" class="botao botao-claro" type="button">Tentar de novo</button>
+      </div>
+
+      <!-- 1. Cabo -->
+      <div class="passo" data-n="1">
+        <h2>Ligue no computador</h2>
+        <div class="tipo" role="group" aria-label="O que você vai atualizar?">
+          <button type="button" class="tipo-op" data-tipo="completo" aria-pressed="true">Controlador completo
+            <small>com carcaça e footswitches</small></button>
+          <button type="button" class="tipo-op" data-tipo="tela" aria-pressed="false">Só a tela
+            <small>placa sem carcaça</small></button>
+        </div>
+        <svg class="ilustra so-completo" viewBox="0 0 600 240" role="img" aria-label="Cabo USB-C do computador até a USB-C de manutenção do controlador">
+          <defs>
+            <linearGradient id="g-corpo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34322e"/><stop offset="1" stop-color="#151412"/></linearGradient>
+            <radialGradient id="g-metal" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#f4f3f0"/><stop offset=".55" stop-color="#b9b7b1"/><stop offset="1" stop-color="#6f6d68"/></radialGradient>
+          </defs>
+          <!-- notebook com esta página aberta -->
+          <rect x="14" y="14" width="276" height="178" rx="12" fill="#2a2926"/>
+          <rect x="25" y="25" width="254" height="156" rx="4" fill="#faf9f6"/>
+          <rect x="25" y="25" width="254" height="16" rx="4" fill="#0b0b0b"/>
+          <rect x="25" y="35" width="254" height="6" fill="#0b0b0b"/>
+          <rect x="34" y="30" width="38" height="6" rx="2" fill="#f4f3ef"/>
+          <rect x="40" y="52" width="120" height="10" rx="3" fill="#1c1b19"/>
+          <g fill="#30b349"><circle cx="70" cy="78" r="6"/><circle cx="120" cy="78" r="6"/></g>
+          <g fill="#e4e2dc"><circle cx="170" cy="78" r="6"/><circle cx="220" cy="78" r="6"/></g>
+          <rect x="40" y="94" width="224" height="72" rx="6" fill="#fff" stroke="#e4e2dc"/>
+          <rect x="52" y="106" width="200" height="10" rx="5" fill="#e4e2dc"/>
+          <rect class="ilustra-barra" x="52" y="106" width="130" height="10" rx="5" fill="#30b349"/>
+          <rect x="52" y="126" width="150" height="6" rx="3" fill="#c9c6be"/>
+          <rect x="52" y="142" width="64" height="16" rx="5" fill="#1c7430"/>
+          <path d="M0 198h304l-16 16H16z" fill="#2a2926"/>
+          <rect x="128" y="198" width="48" height="5" rx="2" fill="#151412"/>
+          <!-- cabo -->
+          <path class="cabo" d="M298 200 C 336 200, 330 150, 350 132 S 364 122, 372 122"/>
+          <path class="cabo-fluxo" d="M298 200 C 336 200, 330 150, 350 132 S 364 122, 372 122"/>
+          <!-- controlador NanoStyle: tela com o fim da abertura e três footswitches -->
+          <rect x="392" y="34" width="196" height="172" rx="16" fill="url(#g-corpo)"/>
+          <rect x="392.5" y="34.5" width="195" height="171" rx="15.5" fill="none" stroke="#4a4844"/>
+          <rect x="402" y="44" width="176" height="109" rx="4" fill="#000"/>
+          <image href="tela-abertura.png" x="406" y="48" width="168" height="101" preserveAspectRatio="xMidYMid slice"/>
+          <circle cx="430" cy="166" r="3" fill="#30b349"/><circle cx="490" cy="166" r="3" fill="#3d3c38"/><circle cx="550" cy="166" r="3" fill="#3d3c38"/>
+          <g fill="url(#g-metal)" stroke="#2a2926" stroke-width="2">
+            <circle cx="430" cy="187" r="12"/><circle cx="490" cy="187" r="12"/><circle cx="550" cy="187" r="12"/>
+          </g>
+          <g fill="#d6d4cf"><circle cx="430" cy="187" r="6"/><circle cx="490" cy="187" r="6"/><circle cx="550" cy="187" r="6"/></g>
+          <!-- porta USB-C e plugue encaixando -->
+          <rect x="388" y="115" width="7" height="14" rx="3" fill="#0b0b0b"/>
+          <g class="plugue"><rect x="368" y="116" width="20" height="12" rx="4" fill="#30b349"/></g>
+          <text x="596" y="232" text-anchor="end">USB-C de manutenção, atrás do controlador</text>
+        </svg>
+        <svg class="ilustra so-tela" viewBox="0 0 600 250" role="img" aria-label="Cabo USB-C do computador até a USB-C na lateral da placa">
+          <!-- notebook com esta página aberta -->
+          <rect x="14" y="14" width="276" height="178" rx="12" fill="#2a2926"/>
+          <rect x="25" y="25" width="254" height="156" rx="4" fill="#faf9f6"/>
+          <rect x="25" y="25" width="254" height="16" rx="4" fill="#0b0b0b"/>
+          <rect x="25" y="35" width="254" height="6" fill="#0b0b0b"/>
+          <rect x="34" y="30" width="38" height="6" rx="2" fill="#f4f3ef"/>
+          <rect x="40" y="52" width="120" height="10" rx="3" fill="#1c1b19"/>
+          <g fill="#30b349"><circle cx="70" cy="78" r="6"/><circle cx="120" cy="78" r="6"/></g>
+          <g fill="#e4e2dc"><circle cx="170" cy="78" r="6"/><circle cx="220" cy="78" r="6"/></g>
+          <rect x="40" y="94" width="224" height="72" rx="6" fill="#fff" stroke="#e4e2dc"/>
+          <rect x="52" y="106" width="200" height="10" rx="5" fill="#e4e2dc"/>
+          <rect class="ilustra-barra" x="52" y="106" width="130" height="10" rx="5" fill="#30b349"/>
+          <rect x="52" y="126" width="150" height="6" rx="3" fill="#c9c6be"/>
+          <rect x="52" y="142" width="64" height="16" rx="5" fill="#1c7430"/>
+          <path d="M0 198h304l-16 16H16z" fill="#2a2926"/>
+          <rect x="128" y="198" width="48" height="5" rx="2" fill="#151412"/>
+          <!-- cabo até a USB-C, na lateral da placa -->
+          <path class="cabo" d="M298 200 C 336 200, 316 84, 340 84"/>
+          <path class="cabo-fluxo" d="M298 200 C 336 200, 316 84, 340 84"/>
+          <!-- tela sem carcaça: moldura fina e a placa aparecendo na lateral, com a USB-C -->
+          <rect x="364" y="40" width="14" height="120" rx="3" fill="#1d3b5c"/>
+          <rect x="374" y="34" width="218" height="132" rx="6" fill="#111"/>
+          <image href="tela-abertura.png" x="381" y="41" width="204" height="118" preserveAspectRatio="xMidYMid slice"/>
+          <rect x="358" y="76" width="8" height="16" rx="3" fill="#0b0b0b" stroke="#30b349" stroke-width="2"/>
+          <g class="plugue"><rect x="338" y="78" width="20" height="12" rx="4" fill="#30b349"/></g>
+          <path d="M362 26 V 72" stroke="#30b349" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <text x="356" y="20" class="porta-sim">USB-C</text>
+        </svg>
+        <ul class="checklist so-completo">
+          <li>Use um cabo <b>USB-C que passe dados</b> (alguns só carregam).</li>
+          <li>Ligue na <b>USB-C de manutenção</b>, atrás do controlador, e no computador.</li>
+          <li>Deixe o controlador <b>ligado na fonte dele</b>. A Nano pode ficar ligada.</li>
+        </ul>
+        <ul class="checklist so-tela">
+          <li>Use um cabo <b>USB-C que passe dados</b> (alguns só carregam).</li>
+          <li>Ligue na <b>USB-C da lateral</b> da placa e no computador.</li>
+          <li><b>Não ligue outra fonte</b> na placa: o cabo do computador já dá energia. A Nano pode ficar ligada.</li>
+        </ul>
+        <button id="ja-liguei" class="botao" type="button">Já liguei o cabo</button>
+        <p class="miudo suave">Leva de 1 a 3 minutos. Seus ajustes continuam (nada é apagado).</p>
+      </div>
+
+      <!-- 2. Conectar -->
+      <div class="passo" data-n="2">
+        <h2>Conecte ao controlador</h2>
+        <button id="conectar" class="botao" type="button">Conectar ao controlador</button>
+        <p id="estado-conexao" class="estado procurando" role="status" aria-live="polite"></p>
+        <p class="depois">Vai abrir uma janelinha do navegador, parecida com esta:</p>
+        <div class="janelinha" aria-hidden="true">
+          <p class="janelinha-titulo">Este site quer se conectar a uma porta serial</p>
+          <div class="janelinha-lista">
+            <span class="porta escolhida"><span class="marca">1</span><span class="so-completo">USB JTAG/serial debug unit (COM3)</span><span class="so-tela">USB-Enhanced-SERIAL CH343 (COM5)</span></span>
+            <span class="porta">Bluetooth (COM4)</span>
+          </div>
+          <div class="janelinha-botoes"><span class="jb">Cancelar</span><span class="marca">2</span><span class="jb jb-principal">Conectar</span></div>
+        </div>
+        <ol class="mini-passos">
+          <li>Clique na porta do controlador. O nome pode ser <b>“USB JTAG/serial debug unit”</b> ou
+            <b>“USB-Enhanced-SERIAL”</b>; o número (COM3, COM5…) muda de computador para computador.</li>
+          <li>Clique em <b>Conectar</b>.</li>
+        </ol>
+        <p class="miudo suave">Se o controlador reiniciar ao conectar, é normal.</p>
+        <button id="voltar-cabo" class="link" type="button">‹ Voltar</button>
+      </div>
+
+      <!-- 3. Atualizar -->
+      <div class="passo" data-n="3">
+        <h2>Atualize</h2>
+        <div id="aparelho" class="aparelho" hidden></div>
+        <fieldset id="escolha-placa" class="escolha" hidden>
+          <legend>Este aparelho não tem número de série gravado. Qual é o tamanho da tela?</legend>
+          <div id="opcoes-placa"></div>
+        </fieldset>
+        <p class="antes">Leva de 1 a 3 minutos. Do começo até aparecer <b>“Pronto”</b>, não tire o cabo nem desligue o
+          controlador.</p>
+        <button id="atualizar" class="botao botao-verde" type="button" disabled>Atualizar</button>
+
+        <div id="progresso" class="progresso" hidden>
+          <div class="alerta">
+            <span class="alerta-icone" aria-hidden="true">!</span>
+            <div>
+              <p class="alerta-titulo">Não tire o cabo nem desligue o controlador.</p>
+              <p>Deixe esta página aberta até aparecer “Pronto”.</p>
+            </div>
+          </div>
+          <div class="andamento">
+            <p class="atualizando"><span id="etapa">Atualizando…</span> <span id="pct">0%</span></p>
+            <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="etapa">
+              <div id="barra"></div></div>
+            <p class="detalhe"><span id="estado-gravacao" role="status" aria-live="polite"></span>
+              <span id="tempo" class="suave"></span></p>
+          </div>
+          <div class="nota-tela">
+            <span class="nota-icone" aria-hidden="true"></span>
+            <div>
+              <p id="nota-titulo" class="nota-titulo"></p>
+              <p id="nota-texto"></p>
+            </div>
+          </div>
+        </div>
+
+        <div id="gravado" class="gravado" hidden>
+          <p class="nota-titulo">Gravado. Falta só reiniciar.</p>
+          <p>Toque em <b>Reiniciar</b> na tela do controlador, pise em qualquer footswitch ou use o botão abaixo.
+            Não tire o cabo ainda: esta página confere a versão nova.</p>
+          <button id="reiniciar" class="botao" type="button">Reiniciar daqui</button>
+          <p id="estado-reinicio" class="estado procurando" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- 4. Pronto -->
+      <div id="pronto" class="passo pronto" data-n="4">
+        <svg class="check" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 22-24"/></svg>
+        <h2>Pronto!</h2>
+        <p><span id="pronto-quem"></span> está na versão <b id="versao-pronto"></b>.</p>
+        <p class="nota-titulo">Já pode tirar o cabo.</p>
+        <p class="miudo suave">Para conferir no controlador: Ajustes › Sobre.</p>
+        <button id="outro" class="link" type="button">Atualizar outro controlador</button>
+      </div>
+    </div>
+
+    <details class="ajuda">
+      <summary>Precisa de ajuda?</summary>
+      <dl>
+        <dt>A porta não aparece na lista</dt>
+        <dd>Troque o cabo (muitos só carregam e não passam dados) ou use outra porta USB do computador. Confira se o
+          controlador está ligado na fonte. No Windows 10 e 11 não precisa instalar driver.</dd>
+        <dt>Dá erro ao conectar</dt>
+        <dd>Feche outros programas e abas que possam estar usando a porta. Tire o cabo, ponha de novo, recarregue a
+          página e tente outra vez.</dd>
+        <dt>Parou no meio ou a tela ficou apagada</dt>
+        <dd>Não tem problema: ponha o cabo, recarregue a página e atualize de novo. Recomeça do zero.</dd>
+        <dt>Placa sem carcaça (bancada)</dt>
+        <dd>Use a USB-C marcada “USB to UART” da placa, com ela alimentada só pelo cabo.</dd>
+      </dl>
+      <details class="tecnico">
+        <summary>Detalhes técnicos</summary>
+        <pre id="log" class="log"></pre>
+      </details>
+    </details>
+  </section>
+</main>
+
+<footer class="rodape conteudo">
+  <p class="miudo suave">NanoStyle · DevMusic Pro. Gravação com o
+    <a href="https://github.com/espressif/esptool-js">esptool-js</a> (Espressif, licença Apache 2.0).</p>
+</footer>
+</body>
+</html>

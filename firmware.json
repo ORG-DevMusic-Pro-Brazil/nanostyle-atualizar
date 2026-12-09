@@ -1,0 +1,78 @@
+{
+  "produto": "NanoStyle",
+  "versao": "3.1.0",
+  "data": "2026-12-08",
+  "commit": "240b8b7",
+  "compat": "Compatível com NanOS até 2.3.0 (verificado em 08/12/2026).",
+  "novidades": [
+    "Afinador na tela, com a Nano.",
+    "TAP tempo: toque na tela ou no footswitch e o BPM vai para a Nano.",
+    "Ajustes › Tap tempo: em quanto tempo a tela de tempo sai sozinha (ou nunca)."
+  ],
+  "chip": "ESP32-P4",
+  "placas": {
+    "ws43": {
+      "nome": "NanoStyle 4,3\"",
+      "prefixo": "NS4-",
+      "partes": [
+        {
+          "arquivo": "ws43/nano_controller.bin",
+          "endereco": "0x20000",
+          "tamanho": 2527600,
+          "sha256": "336fc6099bc4e0cc7b04d7bc5f91d7270d4b35aa251428842ddb26fd6fc48ab2"
+        },
+        {
+          "arquivo": "ws43/ota_data_initial.bin",
+          "endereco": "0x10000",
+          "tamanho": 8192,
+          "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+        },
+        {
+          "arquivo": "ws43/partition-table.bin",
+          "endereco": "0x8000",
+          "tamanho": 3072,
+          "sha256": "5b069fbb77ba3097eeff5f5bd020ce818c892da3c75b6850d5bcfc1b75ffd1e0"
+        },
+        {
+          "arquivo": "ws43/bootloader.bin",
+          "endereco": "0x2000",
+          "tamanho": 22272,
+          "sha256": "0db2f315834e074ff4128908c136d6d2b42c722b0d3563de7f9d4f042b25cb40"
+        }
+      ]
+    },
+    "ws5": {
+      "nome": "NanoStyle 5\"",
+      "prefixo": "NS5-",
+      "partes": [
+        {
+          "arquivo": "ws5/nano_controller.bin",
+          "endereco": "0x20000",
+          "tamanho": 2493280,
+          "sha256": "b23aa73b0a464d514a39c22088f9cd03555345d768922d33eb1c9148d3d5bb00"
+        },
+        {
+          "arquivo": "ws5/ota_data_initial.bin",
+          "endereco": "0x10000",
+          "tamanho": 8192,
+          "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+        },
+        {
+          "arquivo": "ws5/partition-table.bin",
+          "endereco": "0x8000",
+          "tamanho": 3072,
+          "sha256": "5b069fbb77ba3097eeff5f5bd020ce818c892da3c75b6850d5bcfc1b75ffd1e0"
+        },
+        {
+          "arquivo": "ws5/bootloader.bin",
+          "endereco": "0x2000",
+          "tamanho": 22272,
+          "sha256": "5c86037e562da5e74371c698c83bcae5aff1d5db11fa85aca3e59c38d9f2b25b"
+        }
+      ]
+    }
+  },
+  "rev_min": 300,
+  "rev_max": 399,
+  "flash": "32MB"
+}
